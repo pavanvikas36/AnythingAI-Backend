@@ -45,12 +45,17 @@
 const Task = require("../models/Task");
 
 exports.createTask = async (req, res) => {
-  const task = await Task.create({
-    ...req.body,
-    createdBy: req.user.id
-  });
-  res.status(201).json(task);
+  try {
+    const task = await Task.create({
+      ...req.body,
+      createdBy: req.user.id
+    });
+    res.status(201).json(task);
+  } catch (err) {
+    res.status(500).json({ message: "Error creating task" });
+  }
 };
+
 
 exports.getTask = async (req, res) => {
   const tasks = await Task.find({ createdBy: req.user.id });
